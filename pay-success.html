@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1">
+<title>支付确认 · DUHC</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#000;color:#e7e9ea;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"PingFang SC","Microsoft YaHei",sans-serif;display:flex;align-items:center;justify-content:center;min-height:100vh;text-align:center;padding:24px}
+.box{max-width:360px}.spin{width:44px;height:44px;border:3px solid #2f3336;border-top-color:#1d9bf0;border-radius:50%;margin:0 auto 22px;animation:sp .8s linear infinite}@keyframes sp{to{transform:rotate(360deg)}}
+.ico{width:56px;height:56px;border-radius:50%;background:#00ba7c;color:#fff;display:flex;align-items:center;justify-content:center;font-size:30px;margin:0 auto 22px;animation:pop .4s ease}@keyframes pop{0%{transform:scale(0)}70%{transform:scale(1.15)}100%{transform:scale(1)}}
+h1{font-size:22px;margin:0 0 10px}p{color:#71767b;font-size:14px;line-height:1.6;margin:0 0 24px}
+a.btn{display:inline-block;background:#1d9bf0;color:#fff;text-decoration:none;font-weight:700;padding:13px 28px;border-radius:999px;font-size:15px;transition:.15s}a.btn:hover{background:#1a8cd8}
+.err .ico{background:#f4212e}
+</style></head><body>
+<div class="box" id="box">
+  <div class="spin" id="spin"></div>
+  <h1 id="title">正在确认支付…</h1>
+  <p id="desc">核验订单并开通 Premium，请稍候。</p>
+</div>
+<script>
+(function(){
+  var sid=new URLSearchParams(location.search).get('session_id')||'';
+  function done(ok,msg){
+    var box=document.getElementById('box');
+    box.innerHTML='<div class="ico">'+(ok?'✓':'!')+'</div><h1>'+(ok?'Premium 已开通':'支付确认失败')+'</h1><p>'+msg+'</p><a class="btn" href="./">返回首页</a>';
+    if(!ok)box.className='box err';
+  }
+  if(!sid){done(false,'未获取到订单编号');return;}
+  fetch('/api/pay-verify',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({session_id:sid})})
+    .then(function(r){return r.json()})
+    .then(function(j){
+      if(j.ok){try{localStorage.setItem('duhc_pay_ok','1');localStorage.setItem('duhc_pay_time',String(Date.now()))}catch(e){}
+        done(true,'支付成功，你的账号已升级为 Premium。');}
+      else done(false,j.message||'请稍后重试或联系客服。');
+    })
+    .catch(function(e){done(false,'网络异常：'+e.message)});
+})();
+</script>
+</body></html>

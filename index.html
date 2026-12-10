@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#000000">
+<title>DUHC · 此刻正在发生</title>
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+
+<!-- ============ SVG 图标库 ============ -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+  <symbol id="i-logo" viewBox="0 0 24 24"><path d="M3 2h8c5.5 0 9 3.8 9 10s-3.5 10-9 10H3V2zm4.4 3.6v12.8H11c3.1 0 5.1-2.4 5.1-6.4s-2-6.4-5.1-6.4H7.4z"/></symbol>
+  <symbol id="i-home" viewBox="0 0 24 24"><path d="M12 2.6 2 11.3v9.4h7v-6.4h6v6.4h7v-9.4L12 2.6zm0 3.2 7 6.1v7.2h-3v-6.4H8v6.4H5v-7.2l7-6.1z"/></symbol>
+  <symbol id="i-home-f" viewBox="0 0 24 24"><path d="M12 2.6 2 11.3v9.4h7v-6.4h6v6.4h7v-9.4L12 2.6z"/></symbol>
+  <symbol id="i-search" viewBox="0 0 24 24"><path d="M10.5 3a7.5 7.5 0 1 0 4.7 13.3l5.2 5.2 1.4-1.4-5.2-5.2A7.5 7.5 0 0 0 10.5 3zm0 2a5.5 5.5 0 1 1 0 11 5.5 5.5 0 0 1 0-11z"/></symbol>
+  <symbol id="i-grok" viewBox="0 0 24 24"><path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm0 2a8 8 0 0 1 6.3 12.9L5.1 5.7A8 8 0 0 1 12 4zm-6.3 3.1 13.2 13.2A8 8 0 0 1 5.7 7.1z"/></symbol>
+  <symbol id="i-bell" viewBox="0 0 24 24"><path d="M12 2a7 7 0 0 0-7 7v4l-2 3h18l-2-3V9a7 7 0 0 0-7-7zm0 20a3 3 0 0 0 3-3H9a3 3 0 0 0 3 3z"/></symbol>
+  <symbol id="i-bell-f" viewBox="0 0 24 24"><path d="M12 2a7 7 0 0 0-7 7v4l-2 3h18l-2-3V9a7 7 0 0 0-7-7zm0 20a3 3 0 0 0 3-3H9a3 3 0 0 0 3 3z"/></symbol>
+  <symbol id="i-mail" viewBox="0 0 24 24"><path d="M12 3C6.9 3 3 6.2 3 10.3c0 2.3 1.2 4.4 3.1 5.8L6 19l3.6-1.8c.8.2 1.6.3 2.4.3 5.1 0 9-3.2 9-7.2S17.1 3 12 3z"/></symbol>
+  <symbol id="i-mail-f" viewBox="0 0 24 24"><path d="M12 3C6.9 3 3 6.2 3 10.3c0 2.3 1.2 4.4 3.1 5.8L6 19l3.6-1.8c.8.2 1.6.3 2.4.3 5.1 0 9-3.2 9-7.2S17.1 3 12 3z"/></symbol>
+  <symbol id="i-back" viewBox="0 0 24 24"><path d="M12 4l-8 8 8 8 1.4-1.4L6.8 13H21v-2H6.8l6.6-6.6L12 4z"/></symbol>
+  <symbol id="i-dots" viewBox="0 0 24 24"><path d="M6 10a2 2 0 1 0 0 4 2 2 0 0 0 0-4zm6 0a2 2 0 1 0 0 4 2 2 0 0 0 0-4zm6 0a2 2 0 1 0 0 4 2 2 0 0 0 0-4z"/></symbol>
+  <symbol id="i-plus" viewBox="0 0 24 24"><path d="M11 4h2v7h7v2h-7v7h-2v-7H4v-2h7V4z"/></symbol>
+  <symbol id="i-close" viewBox="0 0 24 24"><path d="M18.3 5.7 12 12l6.3 6.3-1.4 1.4L10.6 13.4 4.3 19.7 2.9 18.3 9.2 12 2.9 5.7l1.4-1.4 6.3 6.3 6.3-6.3 1.4 1.4z"/></symbol>
+  <symbol id="i-userplus" viewBox="0 0 24 24"><path d="M10 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8zm0 2c-3.3 0-7 1.8-7 5v2h10v-2c0-1.1-.4-2-1-2.8L10 14zm8-6h-2v3h-3v2h3v3h2v-3h3v-2h-3V8z"/></symbol>
+  <symbol id="i-settings" viewBox="0 0 24 24"><path d="M12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8zm9 4c0-.6-.1-1.2-.2-1.7l2-1.5-2-3.4-2.4 1a8 8 0 0 0-2.9-1.7L15.2 2h-4L10.5 5.7a8 8 0 0 0-2.9 1.7l-2.4-1-2 3.4 2 1.5a8 8 0 0 0 0 3.4l-2 1.5 2 3.4 2.4-1a8 8 0 0 0 2.9 1.7l.7 3.7h4l.7-3.7a8 8 0 0 0 2.9-1.7l2.4 1 2-3.4-2-1.5c.1-.5.2-1.1.2-1.7z"/></symbol>
+  <symbol id="i-verified" viewBox="0 0 24 24"><path d="M12 2 9.5 4.3 6.2 4l-1 3-2.9 1.7 1.2 2.9L2 14l2.5 2.4-.3 3.3 3.2.9L10 22l2-2 2 2 2.6-1.4 3.2-.9-.3-3.3L22 14l-1.5-2.4 1.2-2.9-2.9-1.7-1-3-3.3.3L12 2zm-1 13-3-3 1.4-1.4L11 12.2l4.6-4.6L17 9l-6 6z"/></symbol>
+  <symbol id="i-reply" viewBox="0 0 24 24"><path d="M12 3C6.5 3 2 6.6 2 11c0 2.5 1.3 4.7 3.4 6.2L5 21l4-2.3c1 .3 2 .4 3 .4 5.5 0 10-3.6 10-8s-4.5-8-10-8z"/></symbol>
+  <symbol id="i-rt" viewBox="0 0 24 24"><path d="M4 7h12V4l5 5-5 5V9H4V7zm16 10H8v3l-5-5 5-5v3h12v4z"/></symbol>
+  <symbol id="i-heart" viewBox="0 0 24 24"><path d="M12 21s-8-4.9-8-10.5A4.5 4.5 0 0 1 12 7a4.5 4.5 0 0 1 8 3.5C20 16.1 12 21 12 21z"/></symbol>
+  <symbol id="i-heart-f" viewBox="0 0 24 24"><path d="M12 21s-8-4.9-8-10.5A4.5 4.5 0 0 1 12 7a4.5 4.5 0 0 1 8 3.5C20 16.1 12 21 12 21z"/></symbol>
+  <symbol id="i-views" viewBox="0 0 24 24"><path d="M12 5c-5 0-9 4.5-9 7s4 7 9 7 9-4.5 9-7-4-7-9-7zm0 11a4 4 0 1 1 0-8 4 4 0 0 1 0 8z"/></symbol>
+  <symbol id="i-bookmark" viewBox="0 0 24 24"><path d="M5 3h14v18l-7-5-7 5V3z"/></symbol>
+  <symbol id="i-share" viewBox="0 0 24 24"><path d="M12 16V3l5 5 1.4-1.4L12 1 5.6 6.6 7 8l5-5v13h2zM5 14v7h14v-7h-2v5H7v-5H5z"/></symbol>
+  <symbol id="i-image" viewBox="0 0 24 24"><path d="M4 4h16v16H4V4zm2 2v9l4-4 3 3 3-3 2 2V6H6zm10 3a1.5 1.5 0 1 1 0 3 1.5 1.5 0 0 1 0-3z"/></symbol>
+  <symbol id="i-emoji" viewBox="0 0 24 24"><path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zM9 9a1.5 1.5 0 1 1 0 3 1.5 1.5 0 0 1 0-3zm6 0a1.5 1.5 0 1 1 0 3 1.5 1.5 0 0 1 0-3zm-3 9c-2.5 0-4.5-1.5-4.5-3h9c0 1.5-2 3-4.5 3z"/></symbol>
+  <symbol id="i-gif" viewBox="0 0 24 24"><path d="M3 5h18v14H3V5zm3 3v8h2V9H6zm3 0v8h6v-2h-4v-1h3v-2h-3V9H9zm7 0v8h2v-5.5l3 5.5h2V9h-2v5L16 9h-1z"/></symbol>
+  <symbol id="i-poll" viewBox="0 0 24 24"><path d="M5 4h14v3H5V4zm0 5h9v3H5V9zm0 5h14v3H5v-3z"/></symbol>
+  <symbol id="i-calendar" viewBox="0 0 24 24"><path d="M7 2h2v3h6V2h2v3h3v17H4V5h3V2zm13 8H6v10h14V10z"/></symbol>
+  <symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 2a7 7 0 0 0-7 7c0 5 7 13 7 13s7-8 7-13a7 7 0 0 0-7-7zm0 10a3 3 0 1 1 0-6 3 3 0 0 1 0 6z"/></symbol>
+  <symbol id="i-user" viewBox="0 0 24 24"><path d="M12 12a5 5 0 1 0 0-10 5 5 0 0 0 0 10zm0 2c-4.4 0-8 2.7-8 6v2h16v-2c0-3.3-3.6-6-8-6z"/></symbol>
+  <symbol id="i-lock" viewBox="0 0 24 24"><path d="M12 2a5 5 0 0 0-5 5v3H5v12h14V10h-2V7a5 5 0 0 0-5-5zm-3 5a3 3 0 0 1 6 0v3H9V7z"/></symbol>
+  <symbol id="i-sparkle" viewBox="0 0 24 24"><path d="M12 2l2.2 6.8L21 11l-6.8 2.2L12 20l-2.2-6.8L3 11l6.8-2.2L12 2z"/></symbol>
+  <symbol id="i-list" viewBox="0 0 24 24"><path d="M4 5h16v2H4V5zm0 6h16v2H4v-2zm0 6h16v2H4v-2z"/></symbol>
+  <symbol id="i-users" viewBox="0 0 24 24"><path d="M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8zm7 0a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM9 13c-3.3 0-7 1.8-7 5v2h14v-2c0-3.2-3.7-5-7-5z"/></symbol>
+  <symbol id="i-space" viewBox="0 0 24 24"><path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm0 3a7 7 0 0 1 7 7H5a7 7 0 0 1 7-7zm0 17a7 7 0 0 1-7-7h14a7 7 0 0 1-7 7z"/></symbol>
+  <symbol id="i-send" viewBox="0 0 24 24"><path d="M2 21l21-9L2 3v7l15 2-15 2v7z"/></symbol>
+  <symbol id="i-refresh" viewBox="0 0 24 24"><path d="M12 5V2L7 6l5 4V7a5 5 0 1 1-5 5H5a7 7 0 1 0 7-7z"/></symbol>
+  <symbol id="i-edit" viewBox="0 0 24 24"><path d="M3 17.2V21h3.8L18 9.8 14.2 6 3 17.2zM20.7 7.1a1 1 0 0 0 0-1.4l-2.4-2.4a1 1 0 0 0-1.4 0l-1.9 1.9L18.8 9l1.9-1.9z"/></symbol>
+  <symbol id="i-chevron" viewBox="0 0 24 24"><path d="M7 10l5 5 5-5H7z"/></symbol>
+</defs></svg>
+
+<!-- ============ 认证页 ============ -->
+<div id="authScreen">
+  <main class="auth" id="loginView">
+    <div class="auth-left"><svg class="big-logo"><use href="#i-logo"/></svg></div>
+    <div class="auth-right">
+      <svg class="auth-logo"><use href="#i-logo"/></svg>
+      <h1 class="auth-title">此刻正在发生。</h1>
+      <h2 class="auth-sub">立即加入 DUHC。</h2>
+      <div class="auth-btns">
+        <button class="auth-btn primary" onclick="authGoogle()"><span class="g">G</span> 使用 Google 注册</button>
+        <button class="auth-btn primary" onclick="authApple()"><span class="apple">●</span> 使用 Apple 注册</button>
+        <div class="or"><i></i><span>或</span><i></i></div>
+        <button class="auth-btn primary" onclick="goSignup()">使用手机或邮箱注册</button>
+        <p class="auth-terms">注册即表示你同意 <a href="#">服务条款</a> 与 <a href="#">隐私政策</a>，包括 <a href="#">Cookie 使用条款</a>。</p>
+      </div>
+      <div class="auth-have">已有账号？<button class="auth-btn" onclick="showLoginForm()">登录</button></div>
+    </div>
+    <div class="auth-foot"><a href="#">关于</a><a href="#">帮助中心</a><a href="#">隐私</a><a href="#">Cookie</a><span>© 2026 DUHCSCORP</span></div>
+  </main>
+  <main class="signup-wrap hidden" id="loginFormView">
+    <div class="signup-top"><button class="icon-btn" onclick="backToLogin()"><svg class="icon"><use href="#i-back"/></svg></button><span class="signup-progress">登录</span></div>
+    <div class="signup-body">
+      <h1 class="signup-title">登录 DUHC</h1>
+      <div class="signup-field" id="loginIdField"><label>手机号或邮箱</label><input id="loginId" type="text" placeholder="输入手机号或邮箱" autocomplete="off"></div>
+      <div class="signup-field hidden" id="loginPwField"><label>密码</label><input id="loginPw" type="password" placeholder="输入密码" autocomplete="off"><div class="signup-hint">演示环境：任意 6 位以上密码即可登录</div></div>
+      <div class="signup-hint err" id="loginErr" style="color:var(--red)"></div>
+      <button class="signup-next" id="loginNext" onclick="loginStep()">下一步</button>
+    </div>
+  </main>
+  <main class="signup-wrap hidden" id="signupView">
+    <div class="signup-top"><button class="icon-btn" onclick="signupBack()"><svg class="icon"><use href="#i-back"/></svg></button><span class="signup-progress" id="signupProgress">第 1 步，共 5 步</span></div>
+    <div class="signup-body" id="signupBody"></div>
+  </main>
+</div>
+
+<!-- ============ 主应用（移动端全屏，5 个真实页面） ============ -->
+<div id="appView" class="hidden">
+
+  <!-- 首页 -->
+  <section class="screen active" id="scr-home">
+    <header class="topbar">
+      <button class="tb-avatar" onclick="openDrawer()" aria-label="个人资料"><span class="avatar avatar-me" id="homeAvatar">D</span></button>
+      <svg class="tb-logo"><use href="#i-logo"/></svg>
+      <button class="tb-icon" onclick="goScreen('search')" aria-label="加好友"><svg class="icon"><use href="#i-userplus"/></svg></button>
+    </header>
+    <div class="tl-tabs">
+      <button class="tl-tab active" data-tab="foryou" onclick="switchTab('foryou')">为你推荐 <svg class="icon dov"><use href="#i-chevron"/></svg></button>
+      <button class="tl-tab" data-tab="following" onclick="switchTab('following')">正在关注</button>
+      <button class="tl-tab" data-tab="news" onclick="switchTab('news')">新闻</button>
+      <button class="tl-plus" onclick="openComposer()" aria-label="自定义"><svg class="icon"><use href="#i-plus"/></svg></button>
+    </div>
+    <div class="notice-banner" id="noticeBanner"><span>📢</span><span id="noticeBannerText"></span></div>
+    <div class="inline-composer" onclick="openComposer()">
+      <span class="avatar avatar-me" id="composerAvatar">D</span>
+      <span class="ic-ph">有什么新鲜事？</span>
+      <button class="ic-btn" onclick="event.stopPropagation();openComposer()">发帖</button>
+    </div>
+    <div class="feed" id="feed"></div>
+  </section>
+
+  <!-- 搜索 / 探索 -->
+  <section class="screen" id="scr-search">
+    <header class="topbar search-top">
+      <button class="tb-avatar" onclick="openDrawer()"><span class="avatar avatar-me" id="searchAvatar">D</span></button>
+      <div class="top-search"><svg class="icon"><use href="#i-search"/></svg><input id="exploreInput" type="text" placeholder="搜索" oninput="onExploreInput(this.value)" onkeydown="onExploreKey(event)"></div>
+      <button class="tb-icon" onclick="openSettings()" aria-label="设置"><svg class="icon"><use href="#i-settings"/></svg></button>
+    </header>
+    <div id="exploreDefault">
+      <div class="trend-search"><svg class="icon"><use href="#i-search"/></svg><span>试试搜索用户、话题或帖子内容</span></div>
+      <h3 class="sec-title">正在发生</h3>
+      <div id="trendList"></div>
+      <h3 class="sec-title">你可能认识</h3>
+      <div id="whoList"></div>
+    </div>
+    <div id="exploreResults" class="hidden"></div>
+  </section>
+
+  <!-- DeepSeek（原 Grok 位） -->
+  <section class="screen" id="scr-deepseek">
+    <header class="topbar">
+      <button class="tb-avatar" onclick="openDrawer()"><span class="avatar avatar-me" id="dsAvatar">D</span></button>
+      <div class="tb-title">DeepSeek</div>
+      <div class="tb-actions">
+        <button class="tb-icon" onclick="dsNewChat()" aria-label="新对话"><svg class="icon"><use href="#i-refresh"/></svg></button>
+        <button class="tb-icon" onclick="dsCompose()" aria-label="开始对话"><svg class="icon"><use href="#i-edit"/></svg></button>
+      </div>
+    </header>
+    <div class="ds-body" id="dsBody">
+      <div class="ds-welcome" id="dsWelcome">
+        <svg class="ds-mark"><use href="#i-sparkle"/></svg>
+        <h2>向 DeepSeek 提问</h2>
+        <p>由 DeepSeek 公开 API 驱动 · 答案可能不准确，请核实重要信息。</p>
+      </div>
+      <div class="ds-thread" id="dsThread"></div>
+    </div>
+    <div class="ds-compose">
+      <textarea id="dsInput" placeholder="询问任何问题…" rows="1" onkeydown="dsKey(event)"></textarea>
+      <button class="ds-send" id="dsSend" onclick="dsSend()"><svg class="icon"><use href="#i-send"/></svg></button>
+    </div>
+  </section>
+
+  <!-- 通知 -->
+  <section class="screen" id="scr-notifications">
+    <header class="topbar">
+      <button class="tb-avatar" onclick="openDrawer()"><span class="avatar avatar-me" id="notifAvatar">D</span></button>
+      <div class="tb-title">通知</div>
+      <button class="tb-icon" onclick="openSettings()" aria-label="设置"><svg class="icon"><use href="#i-settings"/></svg></button>
+    </header>
+    <div class="tl-tabs two">
+      <button class="tl-tab active" data-ntab="all" onclick="switchNotifTab('all')">全部</button>
+      <button class="tl-tab" data-ntab="unread" onclick="switchNotifTab('unread')">未读</button>
+    </div>
+    <div class="notif-list" id="notifList"></div>
+  </section>
+
+  <!-- 消息 -->
+  <section class="screen" id="scr-messages">
+    <header class="topbar">
+      <button class="tb-icon tl" onclick="openNewChat()" aria-label="新消息"><svg class="icon"><use href="#i-userplus"/></svg></button>
+      <div class="tb-title">聊天</div>
+      <button class="filter-pill" onclick="toggleMsgFilter()"><span id="msgFilterLabel">全部</span> <svg class="icon"><use href="#i-chevron"/></svg></button>
+    </header>
+    <div class="msg-search"><svg class="icon"><use href="#i-search"/></svg><input id="msgSearch" type="text" placeholder="搜索" oninput="renderMessages()"></div>
+    <div class="conv-list" id="convList"></div>
+  </section>
+
+  <!-- 聊天详情（覆盖在消息页之上） -->
+  <section class="chat-view hidden" id="chatView">
+    <header class="topbar">
+      <button class="tb-icon tl" onclick="closeChat()"><svg class="icon"><use href="#i-back"/></svg></button>
+      <div class="chat-head"><span class="avatar" id="chatAvatar">D</span><div><div class="chat-name" id="chatName">—</div><div class="chat-handle" id="chatHandle">—</div></div></div>
+      <button class="tb-icon" onclick="toast('更多功能演示中')"><svg class="icon"><use href="#i-dots"/></svg></button>
+    </header>
+    <div class="chat-thread" id="chatThread"></div>
+    <div class="chat-compose"><input id="chatInput" type="text" placeholder="开始新消息" onkeydown="chatKey(event)"><button class="chat-send" onclick="sendDM()"><svg class="icon"><use href="#i-send"/></svg></button></div>
+  </section>
+
+  <!-- 底部导航 -->
+  <nav class="bottom-nav" id="bottomNav">
+    <button class="bn-item active" data-nav="home" onclick="goScreen('home')"><svg class="icon bn-home"><use href="#i-home-f"/></svg></button>
+    <button class="bn-item" data-nav="search" onclick="goScreen('search')"><svg class="icon"><use href="#i-search"/></svg></button>
+    <button class="bn-item" data-nav="deepseek" onclick="goScreen('deepseek')"><svg class="icon"><use href="#i-grok"/></svg></button>
+    <button class="bn-item" data-nav="notifications" onclick="goScreen('notifications')"><svg class="icon bn-bell"><use href="#i-bell"/></svg><span class="bn-dot hidden" id="bnUnread"></span></button>
+    <button class="bn-item" data-nav="messages" onclick="goScreen('messages')"><svg class="icon bn-mail"><use href="#i-mail"/></svg><span class="bn-dot hidden" id="bnMsgDot"></span></button>
+  </nav>
+
+  <!-- 悬浮发帖按钮 -->
+  <button class="fab" onclick="openComposer()" aria-label="发帖"><svg class="icon"><use href="#i-plus"/></svg></button>
+</div>
+
+<!-- ============ 抽屉（个人页） ============ -->
+<div class="drawer-overlay" id="drawerOverlay" onclick="closeDrawer(event)">
+  <aside class="drawer" onclick="event.stopPropagation()">
+    <div class="drawer-top"><span class="avatar avatar-lg avatar-me" id="drawerAvatar">D</span><button class="tb-icon" onclick="closeDrawer()"><svg class="icon"><use href="#i-dots"/></svg></button></div>
+    <div class="drawer-profile">
+      <div class="dp-name" id="drawerName">DUHC 用户 <svg class="icon lock"><use href="#i-lock"/></svg></div>
+      <div class="dp-handle" id="drawerHandle">@user</div>
+      <div class="dp-stats"><b id="dpFollowing">0</b> 正在关注　<b id="dpFollowers">0</b> 关注者</div>
+    </div>
+    <nav class="drawer-menu">
+      <button onclick="drawerGo('profile',profilePage)"><svg class="icon"><use href="#i-user"/></svg>个人资料</button>
+      <button onclick="drawerGo('premium',openSubModal)"><svg class="icon"><use href="#i-verified"/></svg>Premium</button>
+      <button onclick="drawerGo('communities',communitiesPage)"><svg class="icon"><use href="#i-users"/></svg>社群</button>
+      <button onclick="drawerGo('bookmarks',bookmarksPage)"><svg class="icon"><use href="#i-bookmark"/></svg>书签</button>
+      <button onclick="drawerGo('lists',listsPage)"><svg class="icon"><use href="#i-list"/></svg>列表</button>
+      <button onclick="drawerGo('spaces',spacesPage)"><svg class="icon"><use href="#i-space"/></svg>空间</button>
+      <button onclick="drawerGo('requests',requestsPage)"><svg class="icon"><use href="#i-userplus"/></svg>关注请求</button>
+      <button onclick="drawerGo('studio',studioPage)"><svg class="icon"><use href="#i-sparkle"/></svg>创作者工作室</button>
+    </nav>
+    <div class="drawer-sep"></div>
+    <nav class="drawer-menu">
+      <button onclick="drawerGo('automation',automationPage)"><svg class="icon"><use href="#i-refresh"/></svg>自动化工作 <span class="new-badge">新</span></button>
+      <button onclick="drawerGo('settings',openSettings)"><svg class="icon"><use href="#i-settings"/></svg>设置和隐私</button>
+      <button onclick="drawerGo('help',helpPage)"><svg class="icon"><use href="#i-reply"/></svg>帮助中心</button>
+    </nav>
+  </aside>
+</div>
+
+<!-- 通用二级页面（个人资料、社群、书签等） -->
+<section class="subpage hidden" id="subPage">
+  <header class="topbar"><button class="tb-icon tl" onclick="closeSubPage()"><svg class="icon"><use href="#i-back"/></svg></button><div class="tb-title" id="subTitle">—</div><span style="width:38px"></span></header>
+  <div class="subpage-body" id="subBody"></div>
+</section>
+
+<!-- ============ 弹窗 ============ -->
+<!-- 发帖 -->
+<div class="modal-overlay" id="composerOverlay"><div class="sheet composer-sheet">
+  <div class="sheet-head"><button class="tb-icon" onclick="closeComposer()"><svg class="icon"><use href="#i-close"/></svg></button><button class="post-btn" id="composerPostBtn" onclick="publishPost()">发帖</button></div>
+  <div class="composer-main"><span class="avatar avatar-me" id="sheetAvatar">D</span><div><textarea id="composerText" placeholder="有什么新鲜事？" maxlength="280" oninput="composerInputChanged()"></textarea><div class="audience">🌐 所有人可以回复</div></div></div>
+  <div class="composer-tools">
+    <button title="图片" onclick="toast('图片上传演示')"><svg class="icon"><use href="#i-image"/></svg></button>
+    <button title="GIF" onclick="toast('GIF 演示')"><svg class="icon"><use href="#i-gif"/></svg></button>
+    <button title="投票" onclick="toast('投票演示')"><svg class="icon"><use href="#i-poll"/></svg></button>
+    <button title="表情" onclick="toast('表情演示')"><svg class="icon"><use href="#i-emoji"/></svg></button>
+    <button title="日程" onclick="toast('日程演示')"><svg class="icon"><use href="#i-calendar"/></svg></button>
+    <button title="位置" onclick="toast('位置演示')"><svg class="icon"><use href="#i-pin"/></svg></button>
+    <div class="counter" id="composerCounter"></div>
+  </div>
+</div></div>
+
+<!-- 订阅 Premium -->
+<div class="modal-overlay" id="subOverlay"><div class="sheet sub-sheet">
+  <div class="sheet-head"><button class="tb-icon" onclick="closeSubModal()"><svg class="icon"><use href="#i-close"/></svg></button><span class="sheet-title">订阅 Premium</span><span style="width:38px"></span></div>
+  <div class="sub-body">
+    <svg class="sub-hero"><use href="#i-verified"/></svg>
+    <h2>解锁你的账号</h2>
+    <p class="sub-lead">订阅 Premium，享受编辑帖子、更少广告、创作者分成与专属标识。</p>
+    <div class="plans">
+      <div class="plan" data-plan="m1" onclick="selectPlan('m1')"><span class="radio"></span><div class="pi"><b>月付</b><small>灵活订阅，随时取消</small></div><div class="pp">¥1.5<small>/月</small></div></div>
+      <div class="plan selected" data-plan="m5" onclick="selectPlan('m5')"><span class="radio"></span><div class="pi"><b>5 个月 <em>省 ¥2.5</em></b><small>合 ¥1/月 · 热门之选</small></div><div class="pp">¥5<small>/5个月</small></div></div>
+      <div class="plan" data-plan="m12" onclick="selectPlan('m12')"><span class="radio"></span><div class="pi"><b>12 个月 <em>省 ¥6</em></b><small>合 ¥1/月 · 最划算</small></div><div class="pp">¥12<small>/12个月</small></div></div>
+    </div>
+    <div class="sub-total"><span>合计</span><span id="subAmt">¥5</span></div>
+    <button class="pay-btn" id="payBtn" onclick="doCheckout()">使用 Stripe 安全支付</button>
+    <div class="pay-note" id="payNote">真实收款需服务端配置支付密钥；测试可用 Stripe 测试卡 4242 4242 4242 4242。</div>
+  </div>
+</div></div>
+
+<!-- 账号资料 -->
+<div class="modal-overlay" id="accountOverlay"><div class="sheet account-sheet">
+  <div class="sheet-head"><button class="tb-icon" onclick="closeAccountModal()"><svg class="icon"><use href="#i-close"/></svg></button><span class="sheet-title">编辑资料</span><span style="width:38px"></span></div>
+  <div class="account-body">
+    <div class="field"><label>昵称（显示名）</label><input id="accountName" maxlength="20" oninput="checkAccountFields()"><div class="hint" id="nameHint"></div></div>
+    <div class="field"><label>用户名（@ 后部分）</label><input id="accountHandle" maxlength="20" oninput="checkAccountFields()"><div class="hint" id="handleHint"></div></div>
+    <button class="pay-btn" id="accountSubmit" onclick="submitAccount()">保存</button>
+    <button class="link-btn" onclick="logout()">退出登录</button>
+  </div>
+</div></div>
+
+<!-- 设置（密钥配置） -->
+<div class="modal-overlay" id="settingsOverlay"><div class="sheet settings-sheet">
+  <div class="sheet-head"><button class="tb-icon" onclick="closeSettings()"><svg class="icon"><use href="#i-close"/></svg></button><span class="sheet-title">设置和隐私</span><span style="width:38px"></span></div>
+  <div class="settings-body">
+    <h3>外观</h3><div class="set-row"><span>显示模式</span><div class="seg"><button class="on">深色</button><button onclick="toast('浅色模式演示中')">浅色</button></div></div>
+    <h3>DeepSeek API</h3>
+    <div class="set-row"><span>服务端状态</span><span class="status" id="dsStatus">检测中…</span></div>
+    <div class="field"><label>DeepSeek Key（存服务端，仅你可见）</label><input id="dsKeyInput" type="password" placeholder="sk-…" ><button class="mini-btn" onclick="saveDSKey()">保存 Key</button></div>
+    <h3>支付</h3>
+    <div class="set-row"><span>支付网关</span><span class="status" id="payStatus">检测中…</span></div>
+    <div class="field"><label>Stripe 密钥（存服务端）</label><input id="stripeKeyInput" type="password" placeholder="sk_test_… 或 sk_live_…"><button class="mini-btn" onclick="saveStripeKey()">保存密钥</button></div>
+    <p class="set-note">密钥仅保存在服务端文件，不写入前端代码，也不会在聊天或页面回显。真实收款请用 sk_live_ 密钥。</p>
+  </div>
+</div></div>
+
+<!-- 新对话（选人） -->
+<div class="modal-overlay" id="newChatOverlay"><div class="sheet">
+  <div class="sheet-head"><button class="tb-icon" onclick="closeNewChat()"><svg class="icon"><use href="#i-close"/></svg></button><span class="sheet-title">新消息</span><span style="width:38px"></span></div>
+  <div class="field" style="padding:0 18px"><input id="newChatSearch" placeholder="搜索用户" oninput="renderNewChatList()"></div>
+  <div class="newchat-list" id="newChatList"></div>
+</div></div>
+
+<div class="toast" id="toast"></div>
+
+<script src="app.js"></script>
+</body>
+</html>

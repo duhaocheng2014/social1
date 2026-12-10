@@ -1,0 +1,32 @@
+name = "duhcscorp"
+main = "worker.js"
+compatibility_date = "2025-11-09"
+
+# 允许把 HTML / CSS / JS 作为文本导入 Worker
+[[rules]]
+type = "Text"
+globs = ["**/*.html", "**/*.css", "app.js"]
+fallthrough = true
+
+# 全局唯一的社交状态中心
+[[durable_objects.bindings]]
+name = "SOCIAL_ROOM"
+class_name = "SocialRoom"
+
+[[migrations]]
+tag = "v1"
+new_classes = ["SocialRoom"]
+
+[vars]
+ADMIN_KEY = "duhc-admin-2026"
+
+# 部署：npx wrangler deploy
+# 绑定域名：npx wrangler domains add socryal.duhc.site
+#
+# 密钥（用 secret 命令设置，勿写进本文件）：
+#   npx wrangler secret put DEEPSEEK_API_KEY   # DeepSeek 对话
+#   npx wrangler secret put STRIPE_SECRET_KEY  # 真实收款（sk_live_ 才真实扣款）
+#
+# 本地 node server.js 时，可在项目目录创建：
+#   .deepseek_key  一行 sk-... 的 DeepSeek Key
+#   .stripe_key    一行 sk_test_... 或 sk_live_... 的 Stripe 密钥
